@@ -12,7 +12,9 @@ A production-grade customer support analytics system that leverages Google's Gem
 ## Key Features
 
 ### Multi-Metric Sentiment Analysis
+
 Analyzes conversations across five dimensions on a 1-5 scale:
+
 - **Customer Sentiment**: Customer's emotional state by conversation end
 - **Agent Sentiment**: Agent's professionalism and helpfulness
 - **Closure Sentiment**: Quality of issue resolution and conversation conclusion
@@ -20,7 +22,9 @@ Analyzes conversations across five dimensions on a 1-5 scale:
 - **CSAT**: Predicted Customer Satisfaction Score
 
 ### Interactive Dashboard
+
 Built with Streamlit featuring:
+
 - CSV file upload with automatic validation
 - Real-time analysis with progress tracking
 - Four comprehensive visualization tabs:
@@ -32,6 +36,7 @@ Built with Streamlit featuring:
 - Conversation drill-down with full message history
 
 ### Robust API Integration
+
 - Automatic retry logic for transient failures
 - Intelligent JSON parsing handling markdown and code blocks
 - Comprehensive error handling and logging
@@ -39,6 +44,7 @@ Built with Streamlit featuring:
 - Batch processing support for large datasets
 
 ### Quality Assurance
+
 - **Unit Testing**: 32+ comprehensive unit tests with mocked API responses
 - **Prompt Validation**: Automated validation system testing prompt accuracy
 - **Performance Benchmarking**: Validation dataset with expected scores
@@ -54,33 +60,38 @@ Built with Streamlit featuring:
 ### Quick Start
 
 1. **Clone the repository**:
+
 ```bash
 git clone <repository-url>
 cd Msc-mini-project
 ```
 
 2. **Create a virtual environment** (recommended):
+
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+bash setup.sh
 ```
 
 3. **Install dependencies**:
+
 ```bash
 pip install -r requirements.txt
 ```
 
 4. **Configure API key**:
+
 ```bash
 cp .env.example .env
 ```
 
 Edit `.env` and add your Gemini API key:
+
 ```
 GEMINI_API_KEY=your_actual_api_key_here
 ```
 
 5. **Run the application**:
+
 ```bash
 streamlit run main.py
 ```
@@ -102,14 +113,15 @@ chmod +x setup.sh
 
 Your CSV file must contain the following columns:
 
-| Column | Type | Required | Description |
-|--------|------|----------|-------------|
-| `conv_id` | string | Yes | Unique conversation identifier |
-| `turn_index` | integer | Yes | Sequential turn number (0, 1, 2, ...) |
-| `role` | string | Yes | Either 'customer' or 'agent' |
-| `text` | string | Yes | Message content |
+| Column         | Type    | Required | Description                           |
+| -------------- | ------- | -------- | ------------------------------------- |
+| `conv_id`    | string  | Yes      | Unique conversation identifier        |
+| `turn_index` | integer | Yes      | Sequential turn number (0, 1, 2, ...) |
+| `role`       | string  | Yes      | Either 'customer' or 'agent'          |
+| `text`       | string  | Yes      | Message content                       |
 
 **Example CSV**:
+
 ```csv
 conv_id,turn_index,role,text
 C0001,0,customer,Hello I have a problem with my order
@@ -121,25 +133,27 @@ C0001,3,agent,Let me check the status for you right away
 ### Running Analysis
 
 1. **Launch the dashboard**:
+
 ```bash
 streamlit run main.py
 ```
 
 2. **Configure API Key**:
+
    - Option A: Set in `.env` file (automatically loaded)
    - Option B: Enter in sidebar text input
-
 3. **Upload Data**:
+
    - Click "Browse files" in sidebar
    - Select your CSV file
    - System validates format automatically
-
 4. **Execute Analysis**:
+
    - Click "Run Analysis" button
    - Monitor progress bar for completion
    - View results in multiple tabs
-
 5. **Explore Results**:
+
    - **Overview Tab**: Summary metrics and full results table
    - **Distributions Tab**: Histograms, box plots, correlation matrix
    - **Conversation Details Tab**: Individual conversation analysis with radar charts
@@ -148,6 +162,7 @@ streamlit run main.py
 ### Handling Analysis Failures
 
 If some conversations fail to analyze:
+
 - Check console logs for specific error messages
 - Use "Retry Failed Analyses" button in sidebar
 - Verify API key validity and rate limits
@@ -203,12 +218,14 @@ start htmlcov/index.html
 The project includes 32+ comprehensive unit tests covering:
 
 **`tests/test_prompt_builder.py`**
+
 - Prompt template construction
 - Conversation format validation
 - Message structure validation
 - Edge cases (empty conversations, invalid roles)
 
 **`tests/test_gemini_service.py`**
+
 - API initialization and configuration
 - JSON response parsing (clean, markdown, code blocks)
 - Score validation (range checking, type validation)
@@ -216,6 +233,7 @@ The project includes 32+ comprehensive unit tests covering:
 - Batch analysis operations
 
 **`tests/test_data_processor.py`**
+
 - DataFrame validation
 - Conversation grouping
 - Statistics calculation
@@ -312,7 +330,6 @@ To expand validation coverage:
 
 ## Project Structure
 
-
 ```
 Msc-mini-project/
 ├── main.py                       # Application entry point
@@ -347,6 +364,7 @@ Msc-mini-project/
 ### Core Modules
 
 **`prompt_builder.py`**
+
 - Constructs structured prompts for Gemini API
 - Validates conversation format and message structure
 - Provides detailed scoring guidelines for each metric
@@ -355,6 +373,7 @@ Msc-mini-project/
   - `validate_conversation_format()`: Validates input format
 
 **`gemini_service.py`**
+
 - Manages Gemini API interactions
 - Handles authentication and configuration
 - Implements retry logic with exponential backoff
@@ -367,6 +386,7 @@ Msc-mini-project/
   - Batch processing support
 
 **`data_processor.py`**
+
 - Processes and validates conversation data
 - Groups messages by conversation ID
 - Computes conversation statistics
@@ -377,6 +397,7 @@ Msc-mini-project/
   - `get_conversation_stats()`: Calculates metrics
 
 **`dashboard.py`**
+
 - Streamlit-based web interface
 - Multi-tab visualization system
 - Real-time analysis execution
@@ -390,11 +411,13 @@ Msc-mini-project/
   - Export functionality
 
 **`main.py`**
+
 - Application entry point
 - Initializes and launches dashboard
 - Simple wrapper for streamlit execution
 
 **`validate_prompts.py`**
+
 - Automated prompt validation system
 - Compares predictions against expected scores
 - Generates comprehensive accuracy reports
@@ -412,6 +435,7 @@ Msc-mini-project/
 **1. CustomerSentiment (1-5)**
 
 Evaluates the customer's emotional state at the END of the conversation:
+
 - **1**: Very negative, frustrated, angry at conclusion
 - **2**: Somewhat negative, dissatisfied at conclusion
 - **3**: Neutral at conclusion
@@ -421,6 +445,7 @@ Evaluates the customer's emotional state at the END of the conversation:
 **2. AgentSentiment (1-5)**
 
 Assesses agent professionalism and helpfulness throughout:
+
 - **1**: Unprofessional, rude, or very unhelpful
 - **2**: Below average professionalism or helpfulness
 - **3**: Adequate but basic service
@@ -430,6 +455,7 @@ Assesses agent professionalism and helpfulness throughout:
 **3. ClosureSentiment (1-5)**
 
 Measures how well the issue was resolved:
+
 - **1**: Issue unresolved, poor or abrupt ending
 - **2**: Partially resolved or weak closure
 - **3**: Issue somewhat resolved, adequate closure
@@ -439,6 +465,7 @@ Measures how well the issue was resolved:
 **4. ImprovementNeeded (1-5)**
 
 Identifies areas requiring enhancement (inverse scale):
+
 - **1**: Excellent interaction, minimal to no improvement needed
 - **2**: Good interaction, minor improvements would help
 - **3**: Acceptable but notable improvements needed
@@ -448,6 +475,7 @@ Identifies areas requiring enhancement (inverse scale):
 **5. CSAT - Customer Satisfaction (1-5)**
 
 Predicts overall customer satisfaction:
+
 - **1**: Very dissatisfied, likely to complain
 - **2**: Dissatisfied, problem not well handled
 - **3**: Neutral, issue addressed but not impressed
@@ -471,6 +499,7 @@ python-dotenv>=1.0.0        # Environment variable management
 ### API Configuration
 
 The application uses Google's Gemini 2.5 Flash Lite model (`gemini-2.0-flash-exp`):
+
 - **Temperature**: 0.1 (low randomness for consistent scoring)
 - **Max Retries**: 3 attempts with exponential backoff
 - **Timeout**: Configurable per request
@@ -495,6 +524,7 @@ Error: Please configure Gemini API key first
 ```
 
 **Solution**:
+
 1. Verify `.env` file exists with `GEMINI_API_KEY`
 2. Check API key is valid at Google AI Studio
 3. Ensure no extra spaces or quotes around key
@@ -507,6 +537,7 @@ Error: Missing required columns
 ```
 
 **Solution**:
+
 1. Verify CSV contains: `conv_id`, `turn_index`, `role`, `text`
 2. Check role values are exactly 'customer' or 'agent'
 3. Ensure turn_index starts at 0 and increments sequentially
@@ -519,6 +550,7 @@ Error: Failed to analyze conversation
 ```
 
 **Solution**:
+
 1. Check internet connectivity
 2. Verify API key has access to Gemini 2.5 Flash Lite
 3. Review console logs for specific error messages
@@ -533,6 +565,7 @@ ModuleNotFoundError: No module named 'google.generativeai'
 ```
 
 **Solution**:
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -540,6 +573,7 @@ pip install -r requirements.txt
 **Test Failures**
 
 If tests fail:
+
 1. Ensure all dependencies installed
 2. Check Python version (3.8+)
 3. Verify working directory is project root
