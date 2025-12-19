@@ -1,0 +1,15 @@
+# Python dependencies for Customer Support Analytics Application
+# LLM-Driven Emotional Analytics using Gemini 2.5 Pro
+
+# Core dependencies
+google-generativeai>=0.3.0
+streamlit>=1.28.0
+pandas>=2.0.0
+plotly>=5.17.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Development
+python-dotenv>=1.0.0

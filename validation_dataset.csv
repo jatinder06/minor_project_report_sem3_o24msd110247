@@ -1,0 +1,58 @@
+conv_id,turn_index,role,text,expected_customer_sentiment,expected_agent_sentiment,expected_closure_sentiment,expected_improvement_needed,expected_csat,test_scenario
+VAL001,0,customer,"Hi, my order hasn't arrived yet and it's been 2 weeks!",2,0,0,0,0,angry_customer_unresolved_start
+VAL001,1,agent,"I sincerely apologize for the delay. Let me check your order status right away.",0,5,0,0,0,angry_customer_unresolved_start
+VAL001,2,customer,This is unacceptable! I need it urgently.,1,0,0,0,0,angry_customer_unresolved_start
+VAL001,3,agent,"I understand your frustration. I've expedited your order and added express shipping at no cost. You'll receive it tomorrow.",0,5,4,2,4,angry_customer_good_resolution
+VAL001,4,customer,"Okay, that's better. Thank you for helping.",4,5,4,2,4,angry_customer_good_resolution
+VAL002,0,customer,Can you help me reset my password?,4,0,0,0,0,simple_query_start
+VAL002,1,agent,"Of course! I'll send you a password reset link to your email right now.",0,5,0,0,0,simple_query_start
+VAL002,2,customer,Got it! That was quick. Thanks!,5,0,0,0,0,simple_query_perfect_resolution
+VAL002,3,agent,You're welcome! Is there anything else I can help you with today?,0,5,5,1,5,simple_query_perfect_resolution
+VAL002,4,customer,"No, that's all. Have a great day!",5,5,5,1,5,simple_query_perfect_resolution
+VAL003,0,customer,Your product is terrible and doesn't work as advertised.,1,0,0,0,0,very_negative_start
+VAL003,1,agent,Can you tell me more about the issue?,0,3,0,0,0,very_negative_start
+VAL003,2,customer,It just doesn't do what you promised. Complete waste of money.,1,0,0,0,0,very_negative_middle
+VAL003,3,agent,I see. That's not the experience we want for our customers.,0,3,0,0,0,very_negative_middle
+VAL003,4,customer,Well what are you going to do about it?,2,0,0,0,0,very_negative_middle
+VAL003,5,agent,Let me process a full refund for you immediately.,0,4,3,3,3,very_negative_poor_resolution
+VAL003,6,customer,Fine. But I won't be buying from you again.,2,3,3,3,2,very_negative_poor_resolution
+VAL004,0,customer,I love your service! Everything works perfectly.,5,0,0,0,0,very_positive_start
+VAL004,1,agent,Thank you so much for the kind words! We're thrilled to hear that.,0,5,0,0,0,very_positive_start
+VAL004,2,customer,I just wanted to say your team is amazing. Keep up the great work!,5,0,0,0,0,very_positive_middle
+VAL004,3,agent,"We really appreciate your feedback! It means a lot to us. If you ever need anything, we're here for you.",0,5,5,1,5,very_positive_perfect_resolution
+VAL004,4,customer,Will definitely recommend you to my friends!,5,5,5,1,5,very_positive_perfect_resolution
+VAL005,0,customer,I have a question about my bill.,3,0,0,0,0,neutral_inquiry_start
+VAL005,1,agent,Sure. What would you like to know?,0,3,0,0,0,neutral_inquiry_start
+VAL005,2,customer,Why was I charged $50 more this month?,3,0,0,0,0,neutral_inquiry_middle
+VAL005,3,agent,Let me look into that for you.,0,3,0,0,0,neutral_inquiry_middle
+VAL005,4,customer,Okay.,3,0,0,0,0,neutral_inquiry_middle
+VAL005,5,agent,"I found the issue. It was a system error. I've reversed the charge, and you'll see a credit within 3-5 business days.",0,4,4,2,4,neutral_inquiry_good_resolution
+VAL005,6,customer,Alright. Thanks for checking.,4,4,4,2,4,neutral_inquiry_good_resolution
+VAL006,0,customer,This is ridiculous! I've been on hold for an hour!,1,0,0,0,0,frustrated_long_wait
+VAL006,1,agent,Sorry about that.,0,2,0,0,0,frustrated_long_wait
+VAL006,2,customer,Sorry? That's all you have to say?,1,0,0,0,0,frustrated_long_wait
+VAL006,3,agent,What's your issue?,0,2,0,0,0,frustrated_long_wait
+VAL006,4,customer,Forget it. This is a waste of time.,1,2,1,5,1,frustrated_poor_closure
+VAL007,0,customer,Hi! I'd like to upgrade my plan.,4,0,0,0,0,positive_upgrade_request
+VAL007,1,agent,"Absolutely! I'd be happy to help you upgrade. Let me show you our available options.",0,5,0,0,0,positive_upgrade_request
+VAL007,2,customer,Great! What's included in the premium plan?,4,0,0,0,0,positive_upgrade_request
+VAL007,3,agent,"The premium plan includes unlimited storage, priority support, and advanced features. I can upgrade you right now and you'll get the first month at 50% off.",0,5,0,0,0,positive_upgrade_request
+VAL007,4,customer,Perfect! Let's do it.,5,0,5,0,5,positive_upgrade_complete
+VAL007,5,agent,"Done! Your account is now upgraded. Welcome to premium! You'll receive a confirmation email shortly.",0,5,5,1,5,positive_upgrade_complete
+VAL008,0,customer,I can't log into my account.,3,0,0,0,0,technical_issue_start
+VAL008,1,agent,Have you tried resetting your password?,0,3,0,0,0,technical_issue_start
+VAL008,2,customer,"Yes, but I'm not receiving the email.",3,0,0,0,0,technical_issue_middle
+VAL008,3,agent,Check your spam folder.,0,2,0,0,0,technical_issue_middle
+VAL008,4,customer,I did. It's not there either.,3,0,0,0,0,technical_issue_middle
+VAL008,5,agent,Hmm. Try again in a few minutes.,0,2,2,4,2,technical_issue_poor_resolution
+VAL008,6,customer,This isn't very helpful.,2,2,2,4,2,technical_issue_poor_resolution
+VAL009,0,customer,Quick question - do you ship internationally?,4,0,0,0,0,simple_yes_no_question
+VAL009,1,agent,"Yes, we ship to over 100 countries! Where would you like us to ship to?",0,5,0,0,0,simple_yes_no_question
+VAL009,2,customer,Canada. How long does it take?,4,0,0,0,0,simple_yes_no_question
+VAL009,3,agent,"Shipping to Canada typically takes 5-7 business days. We also offer express shipping (2-3 days) for an additional fee.",0,5,4,1,5,simple_yes_no_complete
+VAL009,4,customer,Perfect! That's exactly what I needed to know. Thank you!,5,5,5,1,5,simple_yes_no_complete
+VAL010,0,customer,I received a damaged product.,2,0,0,0,0,product_issue_start
+VAL010,1,agent,"I'm so sorry to hear that! That's definitely not acceptable. Can you send me a photo of the damage?",0,5,0,0,0,product_issue_start
+VAL010,2,customer,Sure. Sending now.,3,0,0,0,0,product_issue_middle
+VAL010,3,agent,"Thank you. I can see the damage clearly. I'm shipping you a replacement today with overnight delivery, and you can keep or discard the damaged item.",0,5,5,1,5,product_issue_excellent_resolution
+VAL010,4,customer,Wow! That's amazing service. Thank you so much!,5,5,5,1,5,product_issue_excellent_resolution
